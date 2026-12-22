@@ -227,7 +227,7 @@ header { position:relative; z-index:1; justify-content:space-between }
 .art img { display:block; width:100%; height:auto; max-height:53vh; object-fit:contain }
 .works h2,.works h3 { font:500 clamp(1.5rem,2.2vw,2.1rem)/1.5 var(--serif); margin:.7rem 0 1rem; letter-spacing:.08em }
 .credit { margin-top:1.6rem; font-size:.85rem; color:var(--soft); line-height:1.8 }
-.coming { text-align:center; color:var(--soft) }
+
 
 @media(max-width:950px) {
   .works article { grid-template-columns:1fr; gap:1.5rem; align-content:center }
@@ -295,18 +295,24 @@ header { position:relative; z-index:1; justify-content:space-between }
 }
 .period h2::after { content:""; height:1px; flex:1; background:var(--hairline) }
 .period-intro { margin-bottom:clamp(1.4rem,4vh,3rem) }
-.collection,.note,.period .coming { margin-block:auto }
+.collection,.note { margin-block:auto }
 .note { width:min(100%,40rem); margin-inline:auto }
-#ming .collection { display:grid; grid-template-columns:1fr 1fr; gap:3vw }
-#ming article { display:block; min-width:0 }
-#ming .art { height:clamp(12rem,42vh,32rem); min-height:0 }
-#ming .art a { height:100%; flex:1 }
-#ming img { height:100%; max-height:none }
-#ming .label { margin-top:1.3rem }
-#ming h3 { margin:.25rem 0; font-size:clamp(1.3rem,1.8vw,1.8rem) }
-#ming .credit { margin-top:.45rem }
+.collection:has(> article + article) { display:grid; grid-template-columns:1fr 1fr; gap:3vw }
+.collection:has(> article + article) article { display:block; min-width:0 }
+.collection:has(> article + article) .art { height:clamp(12rem,42vh,32rem); min-height:0 }
+.collection:has(> article + article) .art a { height:100%; flex:1 }
+.collection:has(> article + article) img { height:100%; max-height:none }
+.collection:has(> article + article) .label { margin-top:1.3rem }
+.collection:has(> article + article) h3 { margin:.25rem 0; font-size:clamp(1.3rem,1.8vw,1.8rem) }
+.collection:has(> article + article) .credit { margin-top:.45rem }
 #ivory { scroll-margin-top:var(--bar) }
 @media(max-width:720px) {
-  #ming .collection { grid-template-columns:1fr; gap:3rem }
+  .collection:has(> article + article) { grid-template-columns:1fr; gap:3rem }
   .period h2 { font-size:2rem }
 }
+
+.related { display:inline-block; margin-top:.65rem; color:var(--gold); font-size:.82rem; line-height:1.7 }
+.related:hover { text-decoration:underline }
+#edo article:last-child .art { flex-direction:column }
+#edo article:last-child .art a { min-height:0; width:100% }
+.collection .era { line-height:1.6 }
