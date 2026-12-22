@@ -1,0 +1,206 @@
+:root {
+  color-scheme:dark;
+  --ink:#fcf7f1;
+  --soft:#bfbbd0;
+  --peach:#ffbd90;
+  --serif:"Noto Serif TC","Songti TC","Source Han Serif TC","Songti SC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+}
+* { box-sizing:border-box }
+body,h1,h2,h3,p,ol { margin:0 }
+body {
+  min-width:280px;
+  font-family:var(--sans);
+  color:var(--ink);
+  background:#0e0e1c;
+  font-synthesis:none;
+  -webkit-font-smoothing:antialiased;
+}
+:focus-visible { outline:2px solid var(--peach); outline-offset:5px }
+.screen {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+}
+.brand { white-space:nowrap; font:650 1.28rem/1.3 var(--serif); letter-spacing:.15em }
+@media (prefers-reduced-motion:reduce) {
+  *,*::after,*::before { animation:none!important; transition:none!important }
+}
+/* 展覽首頁。加入照片時，將下面的 none 改為 url("照片檔名.jpg")。 */
+.screen {
+  --cover-photo:none;
+  --paper:#fff5e6;
+  --gold:#f3be91;
+  --hairline:#f5daaf35;
+  --gutter:clamp(1.25rem,7.5vw,9rem);
+  --width:min(100% - 2 * var(--gutter),76rem);
+  background:#12121f;
+  color:var(--paper);
+}
+a { text-decoration:none; color:inherit }
+.brand { min-height:44px }
+.brand:hover,.home-nav a:hover,.back-top:hover { color:var(--gold,var(--peach)) }
+.screen header,.cover,.information,.colophon { width:var(--width); margin-inline:auto }
+.screen header { min-height:clamp(5rem,10svh,6.5rem); border-bottom:1px solid var(--hairline) }
+.home-nav { gap:clamp(1.2rem,3.4vw,3.6rem); font-size:.98rem; color:#eee4db; letter-spacing:.12em }
+.home-nav a { display:flex; align-items:center; min-height:44px }
+.home-nav a,.back-top { transition:color .2s }
+#home { width:100%; padding:0; align-self:start }
+.hero { position:relative; isolation:isolate; border-bottom:1px solid var(--hairline) }
+.hero::before,.hero::after { content:""; position:absolute; inset:-8rem 0 0; z-index:-1 }
+.hero::before { background:var(--cover-photo) center / cover no-repeat, #171628 }
+.hero::after {
+  background:
+    radial-gradient(ellipse 47% 85% at 75% 57%,#b3684e40,transparent 80%),
+    linear-gradient(105deg,#101120ed,#1c1b33ab 61%,#1a16267a);
+}
+.cover {
+  display:grid; grid-template-columns:56% 44%; align-items:center;
+  padding-block:clamp(2.8rem,6.2svh,5.5rem);
+  min-height:clamp(30rem,60svh,43rem);
+}
+.english { color:var(--gold); font:500 .81rem/1.5 Georgia,"Times New Roman",serif; letter-spacing:.2em; text-transform:uppercase }
+.eyebrow { display:flex; align-items:center; gap:1.2rem }
+.eyebrow::before { content:""; width:3.2rem; height:1px; background:currentColor }
+.hero h1 {
+  font:500 clamp(4.4rem,7.5vw,7.1rem)/1.32 var(--serif);
+  letter-spacing:.125em; padding:0; margin:.16em 0 .24em -.045em;
+}
+.lead { font:400 clamp(1rem,1.26vw,1.18rem)/2 var(--sans); letter-spacing:.06em; color:#e1dce2; text-wrap:pretty }
+.lead span { display:block }
+.visit { display:flex; align-items:center; gap:clamp(1.8rem,3.1vw,3rem); margin-top:clamp(1.7rem,4.6svh,3rem) }
+.cta { display:inline-flex; align-items:center; justify-content:center; gap:1.1rem; letter-spacing:.12em; font-size:1rem }
+.cta { min-height:52px; padding:.85rem 1.8rem; border-radius:50px; background:#f7c49c; color:#251b29; font-weight:600; transition:transform .25s,background .25s }
+.cta:hover { background:#ffdab6; transform:translateY(-2px) }
+.arrow { position:relative; display:inline-block; width:1.16rem; height:1px; background:currentColor }
+.arrow::before { content:""; position:absolute; right:0; top:50%; width:6px; height:6px; border:solid currentColor; border-width:1px 1px 0 0; transform:translateY(-50%) rotate(45deg) }
+/* 詩句以文字直排，細線與圓框只作裝飾。 */
+.poem {
+  --diameter:clamp(21rem,min(31vw,48svh),30rem);
+  position:relative; display:grid; place-items:center; margin:0;
+  width:var(--diameter); aspect-ratio:1; justify-self:center;
+  isolation:isolate; font:500 calc(var(--diameter) * .074)/1.4 var(--serif);
+}
+.poem::before,.poem::after,.halo { position:absolute; content:""; inset:0; z-index:-1; border-radius:50%; pointer-events:none }
+.poem::before {
+  background:linear-gradient(145deg,#cd936037,transparent 60%),radial-gradient(ellipse at 54% 43%,#99594b52,#7b514210 75%);
+  border:1px solid #f1c29661;
+}
+.poem::after { inset:-2.4%; border:1px solid #f1c29629 }
+.halo { inset:-9%; border:1px solid #f1c29618 }
+.halo::before,.halo::after { content:""; width:.2em; height:.2em; position:absolute; background:#e8b282; transform:rotate(45deg) }
+.halo::before { top:50%; left:7.63%; margin:-.1em }
+.halo::after { top:50%; right:7.63%; margin:-.1em }
+.strings {
+  position:absolute; top:-36%; bottom:-36%; left:81%; width:22%; z-index:-2; pointer-events:none;
+  display:flex; justify-content:space-between;
+  mask-image:linear-gradient(transparent,#000 37%,#000 63%,transparent);
+}
+.strings i { display:block; width:1px; background:linear-gradient(#eebf8b26,#edc39cac 64%,#ebaf8638) }
+.strings i:nth-child(odd) { opacity:.45 }
+.verse { margin:0; display:flex; flex-direction:row-reverse; gap:.55em; align-items:center; padding-left:.32em }
+.verse blockquote { display:flex; flex-direction:row-reverse; gap:.57em; margin:0 }
+.verse blockquote span,.poem figcaption { writing-mode:vertical-rl }
+.verse blockquote span { letter-spacing:.22em; text-shadow:0 2px 8px #14091355 }
+.verse blockquote span:first-child { transform:translateY(-.46em) }
+.verse blockquote span+span { transform:translateY(.68em) }
+.poem figcaption { align-self:flex-end; margin-bottom:.45em; font-size:.47em; letter-spacing:.2em; color:#f5ceac }
+.poem cite { font-style:normal; display:inline-block; margin-top:.7em; color:#ffe9d2; background:#a34536; padding:.5em .1em .33em; border-radius:2px }
+.information {
+  padding:clamp(3.2rem,7.2svh,6rem) 0 clamp(4rem,8svh,7rem);
+}
+.information h1 { font:500 clamp(1.7rem,2.25vw,2.2rem)/1.4 var(--serif); letter-spacing:.14em; margin:.42rem 0 1.4rem; transition:color .25s }
+.information .english { display:flex; align-items:center; gap:.95rem; font-size:.76rem }
+.information .english::before { content:""; width:1.9rem; height:1px; background:currentColor }
+#conceptText { color:#cecbd8; line-height:2.05; letter-spacing:.055em; text-wrap:pretty; font-size:1.03rem }
+#conceptText p+p { margin-top:1em }
+.colophon { border-top:1px solid var(--hairline); min-height:6rem; display:flex; align-items:center; justify-content:space-between; color:var(--soft); font-size:.88rem; letter-spacing:.09em; padding-bottom:env(safe-area-inset-bottom) }
+.back-top { display:flex; align-items:center; gap:.7rem; min-height:44px }
+.back-top .arrow { transform:rotate(-90deg); width:.9rem }
+@media(max-width:1000px) {
+  .screen { --gutter:5vw }
+  .poem { --diameter:34vw }
+  .hero h1 { font-size:8vw }
+  .lead { letter-spacing:.03em }
+  .eyebrow { gap:.8rem; font-size:.72rem }
+  .eyebrow::before { width:2rem }
+}
+@media(max-width:850px) {
+  .lead { letter-spacing:.04em }
+  .visit { gap:1.4rem }
+  .cta { gap:.7rem; font-size:.95rem }
+  .cta { padding-inline:1.4rem }
+}
+@media(max-width:720px) {
+  .screen { --gutter:6vw }
+  .screen header { min-height:4.5rem }
+  .home-nav { font-size:.86rem; letter-spacing:.05em; gap:1rem }
+  .brand { font-size:1rem; letter-spacing:.06em }
+  .cover { display:flex; flex-direction:column; text-align:center; padding:2.7rem 0 3.2rem; gap:3rem }
+  .hero::after { background:radial-gradient(ellipse 90% 50% at 55% 74%,#b3684e38,transparent),linear-gradient(#101120e3,#1c1b33a6) }
+  .hero h1 { font-size:clamp(3rem,13.7vw,5rem); letter-spacing:.11em; margin:.25em 0; padding-left:.11em }
+  .lead { max-width:24em; font-size:.96rem; line-height:1.95; text-wrap:balance }
+  .eyebrow,.visit { justify-content:center }
+  .eyebrow { font-size:.68rem; letter-spacing:.16em }
+  .eyebrow::before { display:none }
+  .visit { margin-top:1.5rem; gap:1.6rem }
+  .cta { min-height:46px }
+  .poem { --diameter:clamp(14.5rem,65vw,18rem); font-size:calc(var(--diameter) * .082) }
+  .poem figcaption { font-size:.56em }
+  .strings { top:-19%; bottom:-19%; left:85%; width:23% }
+  .information { padding-block:2.6rem }
+  .information h1 { font-size:1.6rem; margin-bottom:1rem }
+  #conceptText { font-size:1rem; letter-spacing:.04em; line-height:1.95 }
+  .colophon { min-height:4.5rem; font-size:.8rem; letter-spacing:.03em }
+}
+@media(max-width:400px) {
+  .screen { --gutter:4.6vw }
+  .brand { font-size:.9rem; letter-spacing:.03em }
+  .home-nav { font-size:.81rem; gap:.75rem; letter-spacing:.02em }
+  .visit { gap:1.2rem }
+  .cta { padding-inline:1rem }
+  .cta { font-size:.9rem; letter-spacing:.06em }
+  .colophon .extra { display:none }
+}
+@media(max-width:330px) {
+  .visit { gap:.85rem }
+  .cta { padding-inline:.8rem }
+}
+@media(prefers-reduced-motion:no-preference) {
+  html { scroll-behavior:smooth }
+}
+header,nav,.brand { display:flex; align-items:center }
+header { position:relative; z-index:1; justify-content:space-between }
+.home-nav [aria-current] { color:var(--gold); box-shadow:inset 0 -1px var(--gold) }
+#home,.hero { display:grid }
+.cover { min-height:clamp(31rem,75svh,58rem) }
+#concept { max-width:46rem }
+#concept .cta { margin-top:2rem }
+.galleries { display:grid; grid-template-columns:1fr 1fr; gap:clamp(1.5rem,4vw,4rem); margin-top:3rem }
+.gallery {
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:clamp(1.5rem,4vw,4rem); min-height:clamp(16rem,40svh,26rem);
+  border-block:1px solid var(--hairline);
+  background:radial-gradient(circle at 90% 92%,#a756393b,transparent 70%),#1b192b;
+}
+#japan { background:radial-gradient(circle at 90% 92%,#7366b040,transparent 70%),#18192d }
+.gallery::before {
+  content:""; position:absolute; z-index:-1; width:65%; aspect-ratio:1; right:-21%; bottom:-45%;
+  border-radius:50%; border:1px solid var(--hairline);
+  box-shadow:0 0 0 10px #ffffff04,0 0 0 11px #f5daaf18,0 0 0 32px #ffffff03;
+}
+.gallery .strings { left:auto; right:12%; width:10%; top:0; bottom:0 }
+.number { font:italic 1.2rem Georgia,serif; color:var(--gold); letter-spacing:.1em }
+.gallery h2 { margin-top:1rem; font:500 clamp(1.5rem,2.5vw,2.2rem)/1.5 var(--serif); letter-spacing:.16em }
+@media(max-width:720px) {
+  .galleries { grid-template-columns:1fr; margin-top:2rem }
+  .gallery { min-height:11rem }
+  .cover { min-height:0 }
+}
+@media(max-width:350px) {
+  header { flex-direction:column; padding-top:.5rem }
+}
