@@ -1,5 +1,5 @@
 const music = document.querySelector("#music");
-const playButton = document.querySelector("#play-music");
+const players = document.querySelectorAll("#play-music, .listen");
 const level = document.querySelector("#music-level");
 const volumeText = document.querySelector("#level-text");
 const musicError = document.querySelector("#music-error");
@@ -11,10 +11,12 @@ function updateVolume() {
 }
 
 function updatePlayback() {
-  playButton.classList.toggle("playing", !music.paused);
-  const action = music.paused ? "播放《思春》" : "暫停《思春》";
-  playButton.setAttribute("aria-label", action);
-  playButton.title = action;
+  for (const button of players) {
+    const action = music.paused ? "播放" : "暫停";
+    button.classList.toggle("playing", !music.paused);
+    button.setAttribute("aria-label", action + " " + button.textContent.trim());
+    button.title = action;
+  }
 }
 
 async function playMusic() {
@@ -32,11 +34,12 @@ async function playMusic() {
 level.addEventListener("input", updateVolume);
 music.addEventListener("playing", updatePlayback);
 music.addEventListener("pause", updatePlayback);
-playButton.addEventListener("click", () => {
+function toggleMusic() {
   if (music.paused) playMusic();
   else music.pause();
-});
+}
+for (const button of players) button.addEventListener("click", toggleMusic);
 updateVolume();
 updatePlayback();
-// 瀏覽器若限制有聲自動播放，觀眾可用側欄按鈕開始播放。
+// 瀏覽器若限制有聲自動播放，觀眾可用簡介或側欄按鈕開始播放。
 playMusic();

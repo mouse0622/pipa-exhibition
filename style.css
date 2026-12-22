@@ -328,7 +328,7 @@ header { position:relative; z-index:1; justify-content:space-between }
 .art.has-views { touch-action:pan-y pinch-zoom }
 .art.has-views > a[hidden] { display:none }
 
-/* 中國展區的時間軸與配樂控制共用固定位置。 */
+/* 展區的時間軸與配樂控制共用固定位置。 */
 .side-rail { position:sticky; top:8vh; z-index:2; align-self:start }
 .side-rail .timeline { position:static }
 .soundtrack { width:min(90%,11.5rem); border-top:1px solid var(--hairline); margin-top:1rem; padding-top:.65rem }
@@ -361,4 +361,22 @@ header { position:relative; z-index:1; justify-content:space-between }
   #play-music { font-size:.9rem; gap:.2rem }
   .music-icon { width:1.75rem; height:1.75rem }
   #ivory .photo-controls button { min-height:40px }
+}
+
+.listen {
+  display:inline-flex; align-items:center; gap:1rem; margin-top:clamp(1.4rem,4vh,2.3rem);
+  padding:.55rem 1.65rem .55rem .6rem; border-radius:4rem;
+  background:#f3be910c; border:1px solid #f3be917a; color:var(--gold);
+  font:600 clamp(1.05rem,1.5vw,1.27rem)/1.5 var(--serif); letter-spacing:.065em;
+  cursor:pointer; text-align:left; transition:background .2s,border-color .2s;
+}
+.listen:hover,.listen:focus-visible { border-color:var(--gold); background:#f3be911c }
+.listen .music-icon {
+  flex:none; width:3.45rem; height:3.45rem; background:var(--gold); color:#171421;
+}
+.listen .music-icon::before { transform:scale(1.65) }
+.listen.playing .music-icon { background:transparent; color:var(--gold) }
+@media(max-width:720px) {
+  .listen { gap:.65rem; padding:.4rem .85rem .4rem .4rem; font-size:clamp(.9rem,4vw,1.1rem); letter-spacing:.025em }
+  .listen .music-icon { width:2.75rem; height:2.75rem }
 }

@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101020">
 <title>日本展區｜知音難尋｜東北亞琵琶歷史線上展覽</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=listen">
   <script defer src="timeline.js"></script>
   <script defer src="photos.js"></script>
+  <script defer src="music.js?v=listen"></script>
 </head>
 <body>
 <div class="screen" id="top">
@@ -24,18 +25,36 @@
       <a href="china.html">中國展區 →</a>
     </div>
     <div class="tour">
-      <nav class="timeline" aria-label="日本展區歷史時間軸">
-        <a href="#top">簡介</a>
-        <a href="#heian">平安時代</a>
-        <a href="#muromachi">室町・戰國</a>
-        <a href="#edo">江戶時代</a>
-      </nav>
+      <div class="side-rail">
+        <nav class="timeline" aria-label="日本展區歷史時間軸">
+          <a href="#top">簡介</a>
+          <a href="#heian">平安時代</a>
+          <a href="#muromachi">室町・戰國</a>
+          <a href="#edo">江戶時代</a>
+        </nav>
+        <div class="soundtrack" role="group" aria-label="日本展區背景音樂">
+          <audio id="music" src="biwa.mp3" preload="metadata" loop></audio>
+          <button type="button" id="play-music" aria-label="播放日本琵琶">
+            <span class="music-icon" aria-hidden="true"></span>日本琵琶
+          </button>
+          <div class="volume">
+            <label for="music-level">音量</label>
+            <input id="music-level" type="range" min="0" max="100" value="30">
+            <output for="music-level" id="level-text">30%</output>
+          </div>
+          <span id="music-error" role="status"></span>
+        </div>
+      </div>
       <div class="works">
         <section class="essay opening" data-era="top">
           <div>
             <span class="english" lang="en">Prologue</span>
             <h2>日本琵琶發展簡介</h2>
             <p class="prose">七至八世紀，琵琶隨唐代音樂傳入日本，成為宮廷雅樂的一員。平安貴族在私邸撫弦寄情，後來琵琶法師以琴聲串起《平家物語》的興亡故事，說唱風氣在室町時代盛極一時。在九州南部的薩摩，武士也拿起琵琶，自彈自唱，向子弟講述戰事與處世之道。</p>
+            <button type="button" class="listen" aria-controls="music">
+              <span class="music-icon" aria-hidden="true"></span>
+              <span>來聽一下日本的琵琶音樂吧!</span>
+            </button>
           </div>
 
           <div class="turn"><a href="#heian">平安時代 ↓</a></div>
