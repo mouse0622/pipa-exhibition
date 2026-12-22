@@ -40,6 +40,7 @@ window.addEventListener("wheel", event => {
     event.preventDefault();
     return;
   }
+  lastTurn = 0;
   const direction = Math.sign(event.deltaY);
   const next = panels[panels.indexOf(current) + direction];
   if (!next) return;
