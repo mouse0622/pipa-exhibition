@@ -26,32 +26,30 @@ window.addEventListener("scroll", updateTimeline, { passive:true });
 window.addEventListener("resize", measureOpening);
 measureOpening();
 
-// 滾輪一次切換一頁。頁面高於視窗時，先保留原生捲動。
-let lastTurn = 0;
-let distance = 0;
-let lastWheel = 0;
-window.addEventListener("wheel", event => {
-  if (!event.cancelable || event.ctrlKey || event.shiftKey ||
-      Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-  const now = performance.now();
-  const pause = now - lastWheel;
-  lastWheel = now;
-  if (lastTurn && (now - lastTurn < 650 || pause < 100)) {
-    event.preventDefault();
-    return;
+// 保留瀏覽器的滾輪位移，停止操作後才對齊最接近的時代。
+// 若同一時代比視窗高，完整落在該時代內的任何位置都可停留。
+const desktop = matchMedia("(pointer:fine)");
+let settleTimer;
+function settlePeriod() {
+  if (!desktop.matches) return;
+  const bar = parseFloat(getComputedStyle(panels[1]).scrollMarginTop);
+  for (const panel of panels.slice(1)) {
+    const boundary = panel.getBoundingClientRect().top;
+    if (boundary <= bar || boundary >= innerHeight) continue;
+    const target = boundary < (innerHeight + bar) / 2 ? bar : innerHeight;
+    window.scrollBy({top:boundary - target, behavior:"auto"});
+    break;
   }
-  lastTurn = 0;
-  const direction = Math.sign(event.deltaY);
-  const next = panels[panels.indexOf(current) + direction];
-  if (!next) return;
-  const rect = current.getBoundingClientRect();
-  const bar = parseFloat(getComputedStyle(current).scrollMarginTop);
-  if (direction > 0 ? rect.bottom > innerHeight + 2 : rect.top < bar - 2) return;
-  event.preventDefault();
-  if (pause > 180 || Math.sign(distance) !== direction) distance = 0;
-  distance += event.deltaY * (event.deltaMode === 0 ? 1 : 40);
-  if (Math.abs(distance) < 36) return;
-  distance = 0;
-  lastTurn = now;
-  next.scrollIntoView({block:"start"});
-}, {passive:false});
+}
+
+window.addEventListener("wheel", event => {
+  clearTimeout(settleTimer);
+  if (desktop.matches && !event.ctrlKey && !event.shiftKey &&
+      Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+    settleTimer = setTimeout(settlePeriod, 360);
+  }
+}, {passive:true});
+
+for (const type of ["pointerdown", "keydown", "resize", "hashchange"]) {
+  window.addEventListener(type, () => clearTimeout(settleTimer));
+}

@@ -222,13 +222,13 @@ header { position:relative; z-index:1; justify-content:space-between }
 .timeline a:hover,.timeline [aria-current] { color:var(--gold) }
 .timeline [aria-current]::before { background:var(--gold); box-shadow:0 0 0 5px #edbd9122 }
 .works article { display:grid; grid-template-columns:1.2fr 1fr; align-items:center; gap:clamp(2rem,4vw,4rem); align-content:center }
-.art { display:flex; background:#0b0b15; align-items:center; justify-content:center; min-height:22rem; gap:.5rem }
+.art { display:flex; background:#0b0b15; align-items:center; justify-content:center; min-height:0; gap:.5rem }
 .art a { min-width:0; cursor:zoom-in }
-.art img { display:block; width:100%; height:auto; max-height:65vh; object-fit:contain }
-.works h2 { font:500 clamp(1.5rem,2.2vw,2.1rem)/1.5 var(--serif); margin:.7rem 0 1rem; letter-spacing:.08em }
+.art img { display:block; width:100%; height:auto; max-height:53vh; object-fit:contain }
+.works h2,.works h3 { font:500 clamp(1.5rem,2.2vw,2.1rem)/1.5 var(--serif); margin:.7rem 0 1rem; letter-spacing:.08em }
 .credit { margin-top:1.6rem; font-size:.85rem; color:var(--soft); line-height:1.8 }
 .coming { text-align:center; color:var(--soft) }
-.coming h2 { color:var(--paper) }
+
 @media(max-width:950px) {
   .works article { grid-template-columns:1fr; gap:1.5rem; align-content:center }
   .art { min-height:16rem }
@@ -263,17 +263,14 @@ header { position:relative; z-index:1; justify-content:space-between }
   background:radial-gradient(ellipse at 70% 48%,#64406630,transparent 68%);
 }
 .works > :even::before { background:radial-gradient(ellipse at 40% 50%,#90523735,transparent 67%) }
-.essay,.coming { display:grid; align-content:center }
+.essay { display:grid; align-content:center }
 .essay > div:first-child { width:min(100%,40rem); margin:auto }
 .essay h2 { font-size:clamp(1.55rem,3vw,2.8rem); margin-bottom:1.5rem }
 .prose { font-size:clamp(1rem,1.35vw,1.18rem); letter-spacing:.065em; line-height:2.1; color:#e3deea; text-wrap:pretty }
 .turn { position:absolute; bottom:1rem; left:0; right:0; text-align:center }
 .turn a { display:inline-block; padding:.9rem; color:var(--gold); font-size:.94rem; letter-spacing:.1em }
 .turn a:hover { text-decoration:underline; text-underline-offset:.4em }
-@media(prefers-reduced-motion:no-preference) {
-  .works .current > :not(.turn) { animation:arrive .55s ease-out }
-  @keyframes arrive { from { opacity:.25; transform:translateY(1.25rem) } }
-}
+
 @media(max-width:720px) {
   .exhibition { --bar:3.5rem }
   .works > * { padding-top:1.5rem }
@@ -286,4 +283,30 @@ header { position:relative; z-index:1; justify-content:space-between }
   .timeline { top:2vh }
   .timeline a { padding:.6rem 0 }
   .art { min-height:0 }
+}
+
+@media(pointer:fine) {
+  .exhibition { scroll-snap-type:none }
+}
+.period { display:flex; flex-direction:column }
+.period h2 {
+  display:flex; align-items:center; gap:1.5rem;
+  font-size:clamp(2.1rem,3.7vw,3.8rem); color:var(--gold); margin:0;
+}
+.period h2::after { content:""; height:1px; flex:1; background:var(--hairline) }
+.period-intro { margin-bottom:clamp(1.4rem,4vh,3rem) }
+.collection,.note,.period .coming { margin-block:auto }
+.note { width:min(100%,40rem); margin-inline:auto }
+#ming .collection { display:grid; grid-template-columns:1fr 1fr; gap:3vw }
+#ming article { display:block; min-width:0 }
+#ming .art { height:clamp(12rem,42vh,32rem); min-height:0 }
+#ming .art a { height:100%; flex:1 }
+#ming img { height:100%; max-height:none }
+#ming .label { margin-top:1.3rem }
+#ming h3 { margin:.25rem 0; font-size:clamp(1.3rem,1.8vw,1.8rem) }
+#ming .credit { margin-top:.45rem }
+#ivory { scroll-margin-top:var(--bar) }
+@media(max-width:720px) {
+  #ming .collection { grid-template-columns:1fr; gap:3rem }
+  .period h2 { font-size:2rem }
 }
