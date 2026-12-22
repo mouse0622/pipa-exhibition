@@ -1,30 +1,56 @@
-const timeline = document.querySelector(".timeline");
-const links = [...timeline.querySelectorAll("a")];
+const links = [...document.querySelectorAll(".timeline a")];
 const panels = [...document.querySelectorAll("[data-era]")];
-const preview = panels[0].classList.contains("coming");
+let current;
 
 function updateTimeline() {
-  let active = panels[0];
-  if (preview) {
-    active = panels.find(panel => "#" + panel.id === location.hash) || active;
-    panels.forEach(panel => panel.hidden = panel !== active);
-  } else {
-    // The work crossing the reading line determines the highlighted period.
-    for (const panel of panels) {
-      if (panel.getBoundingClientRect().top <= Math.min(innerHeight * 0.42, 320)) active = panel;
-    }
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) active = panels.at(-1);
-  }
+  const line = innerHeight * .5;
+  const active = panels.findLast(panel => panel.getBoundingClientRect().top <= line) || panels[0];
+  if (active === current) return;
+  current?.classList.remove("current");
+  current = active;
+  current.classList.add("current");
   for (const link of links) {
     if (link.hash === "#" + active.dataset.era) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
   }
 }
 
-window.addEventListener("hashchange", updateTimeline);
-window.addEventListener("pageshow", updateTimeline);
-if (!preview) {
-  window.addEventListener("scroll", updateTimeline, {passive:true});
-  window.addEventListener("resize", updateTimeline);
+function measureOpening() {
+  const mast = panels[0].getBoundingClientRect().top + scrollY;
+  document.documentElement.style.setProperty("--mast", mast + "px");
+  updateTimeline();
 }
-updateTimeline();
+
+window.addEventListener("pageshow", measureOpening);
+window.addEventListener("scroll", updateTimeline, { passive:true });
+window.addEventListener("resize", measureOpening);
+measureOpening();
+
+// 滾輪一次切換一頁。頁面高於視窗時，先保留原生捲動。
+let lastTurn = 0;
+let distance = 0;
+let lastWheel = 0;
+window.addEventListener("wheel", event => {
+  if (!event.cancelable || event.ctrlKey || event.shiftKey ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+  const now = performance.now();
+  const pause = now - lastWheel;
+  lastWheel = now;
+  if (lastTurn && (now - lastTurn < 650 || pause < 100)) {
+    event.preventDefault();
+    return;
+  }
+  const direction = Math.sign(event.deltaY);
+  const next = panels[panels.indexOf(current) + direction];
+  if (!next) return;
+  const rect = current.getBoundingClientRect();
+  const bar = parseFloat(getComputedStyle(current).scrollMarginTop);
+  if (direction > 0 ? rect.bottom > innerHeight + 2 : rect.top < bar - 2) return;
+  event.preventDefault();
+  if (pause > 180 || Math.sign(distance) !== direction) distance = 0;
+  distance += event.deltaY * (event.deltaMode === 0 ? 1 : 40);
+  if (Math.abs(distance) < 36) return;
+  distance = 0;
+  lastTurn = now;
+  next.scrollIntoView({block:"start"});
+}, {passive:false});
