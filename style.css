@@ -313,6 +313,17 @@ header { position:relative; z-index:1; justify-content:space-between }
 
 .related { display:inline-block; margin-top:.65rem; color:var(--gold); font-size:.82rem; line-height:1.7 }
 .related:hover { text-decoration:underline }
-#edo article:last-child .art { flex-direction:column }
-#edo article:last-child .art a { min-height:0; width:100% }
 .collection .era { line-height:1.6 }
+.japan .collection:has(> article + article) { align-items:start; column-gap:calc(3vw + .85rem); row-gap:3.75rem }
+.photo-row { display:flex; align-items:center; justify-content:space-between; gap:.6rem; flex-wrap:wrap }
+.photo-controls { display:flex; margin-block:-.55rem; gap:.3rem }
+.photo-controls button {
+  background:transparent; border:none; padding:0 .65rem; min-height:44px;
+  font:inherit; font-size:.9rem; letter-spacing:.06em; color:var(--soft); cursor:pointer;
+}
+.photo-controls button:hover { color:var(--paper) }
+.photo-controls button[aria-pressed="true"] {
+  color:var(--gold); background:linear-gradient(currentColor,currentColor) center bottom .3rem / 2.1em 1px no-repeat;
+}
+.art.has-views { touch-action:pan-y pinch-zoom }
+.art.has-views > a[hidden] { display:none }
