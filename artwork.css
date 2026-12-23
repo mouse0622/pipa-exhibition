@@ -28,6 +28,7 @@
 #ming article:last-child { --limit:clamp(18rem,calc(88vh - 23rem),35rem) }
 #ming .collection { grid-template-columns:1.1fr 1fr; align-items:center }
 #tang .collection, #muromachi .collection { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:center }
+#tang .collection { align-items:start }
 #tang .collection article:last-child { width:92%; justify-self:center }
 #edo .collection { grid-template-columns:1.14fr 1fr }
 #edo .art { align-items:start }
