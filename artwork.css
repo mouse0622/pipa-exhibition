@@ -28,7 +28,7 @@
 #ming article:last-child { --limit:clamp(18rem,calc(88vh - 23rem),35rem) }
 #ming .collection { grid-template-columns:1.1fr 1fr; align-items:center }
 #tang .collection, #muromachi .collection { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:center }
-#tang .collection { align-items:start }
+#tang .collection, #ming .collection, #muromachi .collection { align-items:start }
 #tang .collection article:last-child { width:92%; justify-self:center }
 #edo .collection { grid-template-columns:1.14fr 1fr }
 #edo .art { align-items:start }
@@ -96,3 +96,6 @@ html:has(.photo-viewer[open]) { overflow:hidden; scroll-snap-type:none }
   .viewer-tools { gap:.6rem; padding-inline:.4rem }
   .viewer-tools button { padding:0 .75rem; font-size:.92rem }
 }
+
+.collection .work-description { text-align:left }
+#heian .primary .work-description { grid-column:1/-1; max-width:46rem }
