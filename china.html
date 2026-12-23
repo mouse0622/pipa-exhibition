@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101020">
 <title>中國展區｜知音難尋｜東北亞琵琶歷史線上展覽</title>
-<link rel="stylesheet" href="style.css?v=period-intros">
+<link rel="stylesheet" href="style.css?v=opening-seek">
   <script defer src="timeline.js?v=focus"></script>
   <script defer src="photos.js?v=music"></script>
-  <script defer src="music.js?v=focus"></script>
+  <script defer src="music.js?v=opening-seek"></script>
 </head>
 <body>
 <div class="screen" id="top">
@@ -56,10 +56,17 @@
           <div>
             <span class="english" lang="en">Prologue</span>
             <h2>中國琵琶發展簡介</h2>
-            <button type="button" class="listen" aria-controls="music">
-              <span class="music-icon" aria-hidden="true"></span>
-              <span>來聽一下中國的琵琶音樂吧!</span>
-            </button>
+            <div class="opening-player">
+              <button type="button" class="listen" aria-controls="music">
+                <span class="music-icon" aria-hidden="true"></span>
+                <span>來聽一下中國的琵琶音樂吧!</span>
+              </button>
+              <div class="seek">
+                <span class="elapsed">0:00</span>
+                <input type="range" min="0" max="0" step="1" value="0" disabled aria-label="開場音樂播放進度" aria-controls="music">
+                <span class="duration">–:––</span>
+              </div>
+            </div>
           </div>
 
           <div class="turn"><a href="#tang">唐代 ↓</a></div>
