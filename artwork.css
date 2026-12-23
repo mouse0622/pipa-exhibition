@@ -16,9 +16,8 @@
 .works .period .collection .primary .art a { box-shadow:0 8px 26px #0002 }
 .works .period .collection .art:has(a[data-view]) { align-items:center }
 #heian .collection { grid-template-columns:1fr; row-gap:clamp(2.25rem,5vw,4rem) }
-#heian .primary img, #song .collection .art img, #edo .collection .art img,
-#muromachi article:last-child .art img { width:100% }
-#heian .primary .art a, #song .art a, #edo .art a, #muromachi article:last-child .art a { width:100% }
+#heian .primary img, #song .collection .art img, #edo .collection .art img { width:100% }
+#heian .primary .art a, #song .art a, #edo .art a { width:100% }
 #heian .primary .label { padding-block:.45rem 0 }
 #heian article:last-child {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
@@ -64,18 +63,13 @@
 
 #muromachi .collection { grid-template-columns:1.1fr 1fr }
 #musashino { --limit:clamp(17rem,calc(84vh - 23rem),34rem) }
-#muromachi article:last-child {
-  grid-column:1/-1; display:grid; grid-template-columns:1.25fr 1fr;
-  padding-top:2rem; border-top:1px solid var(--hairline)
-}
 #edo .collection { margin-block:auto }
 #edo .collection article { grid-template-columns:1.3fr 1fr }
 @media(max-width:950px) {
   #edo .collection article { grid-template-columns:1fr }
 }
 @media(max-width:720px) {
-  #muromachi .collection, #muromachi article:last-child { grid-template-columns:1fr }
-  #muromachi article:last-child { gap:0 }
+  #muromachi .collection { grid-template-columns:1fr }
 }
 html:has(.photo-viewer[open]) { overflow:hidden; scroll-snap-type:none }
 .photo-viewer {
