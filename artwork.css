@@ -1,0 +1,63 @@
+/* 保留每張圖的原始比例，僅限制可用寬度與長圖的高度。 */
+.works .period .collection .art {
+  min-height:0; height:auto; background:transparent; outline:none;
+}
+.works .period .collection .art a {
+  flex:0 1 auto; display:block; width:fit-content; height:auto; max-width:100%;
+}
+.works .period .collection .art a[hidden] { display:none }
+.works .period .collection .art img {
+  width:auto; height:auto; max-width:100%; max-height:var(--limit,none);
+}
+.works .period .collection { align-items:start; width:100%; margin-block:0 auto }
+.works .period .collection article { min-width:0 }
+.works .period .collection .label { margin-top:1rem }
+.works .period .collection .art a:focus-visible { outline-offset:3px }
+.works .period .collection .primary .art a { box-shadow:0 8px 26px #0002 }
+.works .period .collection .art:has(a[data-view]) { align-items:center }
+#heian .collection { grid-template-columns:1fr; row-gap:clamp(2.25rem,5vw,4rem) }
+#heian .primary img, #song .collection .art img, #edo .collection .art img,
+#muromachi article:last-child .art img { width:100% }
+#heian .primary .art a, #song .art a, #edo .art a, #muromachi article:last-child .art a { width:100% }
+#heian .primary .label { padding-block:.45rem 0 }
+#heian article:last-child {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  align-items:center; border-top:1px solid var(--hairline); padding-top:2.25rem
+}
+#heian article:last-child .label,#song article .label { margin-top:0 }
+#tang .primary, #ming article, #muromachi .primary { --limit:clamp(20rem,calc(100vh - 27rem),40rem) }
+#ming article:last-child { --limit:clamp(18rem,calc(88vh - 23rem),35rem) }
+#ming .collection { grid-template-columns:1.1fr 1fr; align-items:center }
+#tang .collection, #muromachi .collection { grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr); align-items:center }
+#tang .collection article:last-child { width:92%; justify-self:center }
+#edo .collection { grid-template-columns:1.14fr 1fr }
+#edo .art { align-items:start }
+#tang .primary .label, #ming .label, #muromachi .primary .label {
+  max-width:25rem; margin-inline:auto; text-align:center
+}
+#tang .photo-row,#ivory .photo-row { justify-content:center; gap:1.25em }
+#tang .photo-row + h3, #ivory .photo-row + h3 { margin-top:.75rem }
+#song .collection article { grid-template-columns:1.4fr 1fr; gap:clamp(1.5rem,3vw,3rem) }
+@media(min-width:951px) {
+  #heian .primary .label { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.15rem 1rem }
+  #heian .primary h3 { grid-column:1; grid-row:1/3; margin:0 }
+  #heian .primary .era, #heian .primary .credit { grid-column:2; margin:0; text-align:right }
+}
+@media(max-width:950px) {
+  #song .collection article { grid-template-columns:1fr }
+  #tang .collection,#muromachi .collection { grid-template-columns:1fr 1fr }
+  #heian article:last-child { gap:1.4rem }
+  #tang .photo-row, #ivory .photo-row { gap:1.25rem .5rem }
+}
+@media(max-width:720px) {
+  #tang .collection,#muromachi .collection,#ming .collection,#edo .collection,#heian article:last-child {
+    grid-template-columns:1fr; gap:2.25rem
+  }
+  #heian article:last-child { gap:1rem; padding-top:1.6rem }
+  #tang .collection article:last-child { width:100% }
+  #tang .primary,#ming article,#muromachi .primary { --limit:60svh }
+  #ming article:last-child { --limit:52svh }
+  #tang article+article, #ming article+article, #edo article+article, #muromachi article+article {
+    border-top:1px solid var(--hairline); padding-top:2rem
+  }
+}
