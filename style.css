@@ -448,3 +448,6 @@ header { position:relative; z-index:1; justify-content:space-between }
   gap:.55rem; margin-top:.65rem; font-size:.88rem; height:auto;
 }
 .opening-player .seek input { grid-column:2; height:2.75rem }
+
+.work-description { margin-top:1.25rem; font-size:1rem; line-height:1.95; letter-spacing:.04em; color:#e3deea; text-wrap:pretty }
+.work-description p + p { margin-top:.8em }
