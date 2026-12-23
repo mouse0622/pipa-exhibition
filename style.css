@@ -104,12 +104,21 @@ a { text-decoration:none; color:inherit }
 .strings i:nth-child(odd) { opacity:.45 }
 .verse { margin:0; display:flex; flex-direction:row-reverse; gap:.55em; align-items:center; padding-left:.32em }
 .verse blockquote { display:flex; flex-direction:row-reverse; gap:.57em; margin:0 }
-.verse blockquote span,.poem figcaption { writing-mode:vertical-rl }
+.verse blockquote span,.poem figcaption span { writing-mode:vertical-rl }
 .verse blockquote span { letter-spacing:.22em; text-shadow:0 2px 8px #14091355 }
 .verse blockquote span:first-child { transform:translateY(-.46em) }
 .verse blockquote span+span { transform:translateY(.68em) }
-.poem figcaption { align-self:flex-end; margin-bottom:.45em; font-size:.47em; letter-spacing:.2em; color:#f5ceac }
-.poem cite { font-style:normal; display:inline-block; margin-top:.7em; color:#ffe9d2; background:#a34536; padding:.5em .1em .33em; border-radius:2px }
+.poem figcaption { display:flex; flex-direction:column; align-items:center; gap:.7em; align-self:flex-end; margin-bottom:.45em; font-size:.47em; letter-spacing:.2em; color:#f5ceac }
+.poem cite {
+  font-style:normal; color:#ffe9d2; background:#a34536; border-radius:2px;
+  width:1.6em; line-height:1.25; padding-block:.3em; letter-spacing:normal;
+  word-break:break-all; text-align:center;
+}
+.note .prose + .prose { margin-top:.75em }
+.note sup { font-size:.7em; color:var(--gold); line-height:0 }
+.yuan-source { border-top:1px solid var(--hairline); margin-top:1.3rem; padding-top:1rem;
+  font-size:.9rem; color:var(--soft); line-height:1.85; letter-spacing:.035em }
+.yuan-source span { color:var(--gold); white-space:nowrap; margin-right:.6em }
 .information {
   padding:clamp(3.2rem,7.2svh,6rem) 0 clamp(4rem,8svh,7rem);
 }
