@@ -410,10 +410,6 @@ header { position:relative; z-index:1; justify-content:space-between }
 .featured .collection { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:center }
 .featured .collection .primary .art { height:clamp(16rem,49vh,37rem); outline:1px solid var(--hairline) }
 .featured .collection .primary h3 { font-size:clamp(1.48rem,2.05vw,2rem) }
-#heian .primary { grid-column:1/-1; margin-bottom:1.3rem }
-#heian .collection { grid-template-columns:1fr 1fr; align-items:start }
-#heian .primary .art { height:auto; background:transparent; outline:none }
-#heian .primary img { height:auto; max-height:55vh }
 @media(min-width:721px) and (max-width:1050px) {
   .japan .timeline a { letter-spacing:0; gap:.6rem; font-size:.9rem }
   .side-rail { padding-right:.4rem }
@@ -428,8 +424,7 @@ header { position:relative; z-index:1; justify-content:space-between }
   .japan .timeline a { font-size:clamp(.68rem,3.14vw,.95rem); padding-inline:0; gap:.25rem; white-space:nowrap }
   .featured h2 { gap:.85rem; font-size:clamp(1.45rem,6.6vw,2rem) }
   .badge { font-size:.7rem; letter-spacing:.03em }
-  .featured .collection, #heian .collection { grid-template-columns:1fr }
-  #heian .primary { margin-bottom:0 }
+  .featured .collection { grid-template-columns:1fr }
   .featured .collection .primary .art { height:clamp(16rem,50vh,31rem) }
   .featured .collection .primary h3 { font-size:1.4rem }
 }
