@@ -435,7 +435,7 @@ header { position:relative; z-index:1; justify-content:space-between }
 }
 
 #conceptText strong { font-weight:700; color:var(--gold) }
-.featured .period-intro { margin-top:.75rem; max-width:46rem }
+.period-intro:has(strong) { margin-top:.75rem; max-width:46rem }
 .period-intro strong { font:700 clamp(1.15rem,1.55vw,1.4rem)/1.6 var(--serif); letter-spacing:.08em }
 .period-intro p { margin-top:.5rem; color:#dedbe6; line-height:1.9; letter-spacing:.045em; text-wrap:pretty }
 @media(max-width:510px) {
