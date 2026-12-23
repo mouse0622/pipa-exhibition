@@ -43,3 +43,28 @@ updateVolume();
 updatePlayback();
 // 瀏覽器若限制有聲自動播放，觀眾可用簡介或側欄按鈕開始播放。
 playMusic();
+
+const position = document.querySelector("#position");
+const elapsed = document.querySelector(".elapsed");
+const total = document.querySelector(".duration");
+function clock(seconds) {
+  const whole = Math.floor(seconds);
+  return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+}
+function updateProgress() {
+  if (!Number.isFinite(music.duration) || music.duration <= 0) return;
+  position.disabled = false;
+  position.max = Math.floor(music.duration);
+  position.value = Math.floor(music.currentTime);
+  elapsed.textContent = clock(music.currentTime);
+  total.textContent = clock(music.duration);
+  position.setAttribute("aria-valuetext", elapsed.textContent + " / " + total.textContent);
+}
+position.addEventListener("input", () => {
+  music.currentTime = position.valueAsNumber;
+  updateProgress();
+});
+for (const event of ["loadedmetadata", "durationchange", "timeupdate", "seeked"]) {
+  music.addEventListener(event, updateProgress);
+}
+updateProgress();

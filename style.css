@@ -385,3 +385,42 @@ header { position:relative; z-index:1; justify-content:space-between }
 @media(max-width:1100px) {
   .track-name { width:5.1em }
 }
+
+/* 配樂進度 */
+.seek { display:grid; grid-template-columns:1fr 1fr; width:100%; font: .78rem/1.3 var(--sans); font-variant-numeric:tabular-nums; color:var(--soft) }
+.seek input { grid-column:1/-1; grid-row:1; width:100%; margin:0; min-width:0; height:1.8rem; accent-color:var(--gold); cursor:pointer }
+.duration { text-align:right }
+.side-rail { max-height:91dvh; overflow-y:auto; scrollbar-width:thin }
+.side-rail .timeline { padding-left:.25rem }
+.timeline a.highlight::before { border-radius:1px; transform:rotate(45deg); border-color:var(--gold) }
+.timeline .highlight { color:var(--paper); font-weight:600 }
+.timeline a.highlight[aria-current] { color:var(--gold) }
+.badge,.piece-tag { display:inline-flex; align-items:center; gap:.65em; font:500 .8rem/1.5 var(--sans); letter-spacing:.12em; color:var(--gold); white-space:nowrap }
+.badge::before { content:""; width:.55rem; height:.55rem; transform:rotate(45deg); background:var(--gold) }
+.piece-tag { padding:.12rem .45rem; border:1px solid #f3be9177; border-radius:3px; margin-right:.7rem; vertical-align:middle }
+.featured .collection { grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); align-items:center }
+.featured .collection .primary .art { height:clamp(16rem,49vh,37rem); outline:1px solid var(--hairline) }
+.featured .collection .primary h3 { font-size:clamp(1.48rem,2.05vw,2rem) }
+#heian .primary { grid-column:1/-1; margin-bottom:1.3rem }
+#heian .collection { grid-template-columns:1fr 1fr; align-items:start }
+#heian .primary .art { height:auto; background:transparent; outline:none }
+#heian .primary img { height:auto; max-height:55vh }
+@media(min-width:721px) and (max-width:1050px) {
+  .japan .timeline a { letter-spacing:0; gap:.6rem; font-size:.9rem }
+  .side-rail { padding-right:.4rem }
+  .badge { letter-spacing:.04em }
+}
+@media(max-width:720px) {
+  .soundtrack { gap:0 .6rem }
+  .seek { order:3; grid-template-columns:auto 1fr auto; align-items:center; gap:.55rem; height:2.1rem }
+  .seek input { grid-column:2 }
+  .exhibition:has(.side-rail) { --bar:8.5rem }
+  .side-rail { overflow:visible; max-height:none }
+  .japan .timeline a { font-size:clamp(.68rem,3.14vw,.95rem); padding-inline:0; gap:.25rem; white-space:nowrap }
+  .featured h2 { gap:.85rem; font-size:clamp(1.45rem,6.6vw,2rem) }
+  .badge { font-size:.7rem; letter-spacing:.03em }
+  .featured .collection, #heian .collection { grid-template-columns:1fr }
+  #heian .primary { margin-bottom:0 }
+  .featured .collection .primary .art { height:clamp(16rem,50vh,31rem) }
+  .featured .collection .primary h3 { font-size:1.4rem }
+}

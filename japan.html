@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101020">
 <title>日本展區｜知音難尋｜東北亞琵琶歷史線上展覽</title>
-<link rel="stylesheet" href="style.css?v=dan-no-ura">
-  <script defer src="timeline.js"></script>
+<link rel="stylesheet" href="style.css?v=focus">
+  <script defer src="timeline.js?v=focus"></script>
   <script defer src="photos.js"></script>
-  <script defer src="music.js?v=listen"></script>
+  <script defer src="music.js?v=focus"></script>
 </head>
 <body>
 <div class="screen" id="top">
@@ -28,15 +28,20 @@
       <div class="side-rail">
         <nav class="timeline" aria-label="日本展區歷史時間軸">
           <a href="#top">簡介</a>
-          <a href="#heian">平安時代</a>
-          <a href="#muromachi">室町・戰國</a>
-          <a href="#edo">江戶時代</a>
+          <a href="#heian" class="highlight" title="重點時代">平安時代</a>
+          <a href="#muromachi" class="highlight" title="重點時代">鐮倉/室町時代</a>
+          <a href="#edo">戰國至近代</a>
         </nav>
         <div class="soundtrack" role="group" aria-label="日本展區背景音樂">
           <audio id="music" src="biwa.mp3" preload="metadata" loop></audio>
           <button type="button" id="play-music" aria-label="播放平家物語《壇ノ浦》">
             <span class="music-icon" aria-hidden="true"></span><span class="track-name">平家物語<wbr>《壇ノ浦》</span>
           </button>
+          <div class="seek">
+            <span class="elapsed">0:00</span>
+            <input id="position" type="range" min="0" max="0" step="1" value="0" disabled aria-label="音樂播放進度">
+            <span class="duration">–:––</span>
+          </div>
           <div class="volume">
             <label for="music-level">音量</label>
             <input id="music-level" type="range" min="0" max="100" value="30">
@@ -58,36 +63,56 @@
 
           <div class="turn"><a href="#heian">平安時代 ↓</a></div>
         </section>
-        <section id="heian" data-era="heian" class="period">
-          <h2>平安時代</h2>
+        <section id="heian" data-era="heian" class="period featured">
+          <h2>平安時代<span class="badge">重點時代</span></h2>
           <div class="period-intro"><!-- 時代簡介 --></div>
           <div class="collection">
-            <article>
+            <article class="primary">
               <div class="art">
                 <a href="images/genji.jpg" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，繪卷中，匂宮在中君身旁彈奏琵琶"><img src="images/genji.jpg" width="1200" height="532" alt="繪卷中，匂宮在中君身旁彈奏琵琶"></a>
               </div>
               <div class="label">
                 <p class="era">十二世紀</p>
-                <h3>源氏物語繪卷・宿木三</h3>
+                <h3><span class="piece-tag">主展品</span>源氏物語繪卷・宿木三</h3>
                 <p class="credit">紙本設色｜德川美術館</p>
               </div>
             </article>
+            <article>
+              <div class="art">
+                <a href="images/kiku.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，《小白菊》的琴背和曲頸"><img src="images/kiku.png" width="788" height="684" alt="《小白菊》的琴背和曲頸"></a>
+              </div>
+              <div class="label">
+                <p class="era">平安時代｜四弦曲頸</p>
+                <h3>琵琶《小白菊》</h3>
+                <p class="credit">長 77.8 公分｜國立歷史民俗博物館</p>
+              </div>
+            </article>
+            <article>
+              <div class="art">
+                <a href="images/byodoin.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，坐在雲上彈奏琵琶的菩薩木像"><img src="images/byodoin.png" width="435" height="554" alt="坐在雲上彈奏琵琶的菩薩木像"></a>
+              </div>
+              <div class="label">
+                <p class="era">1053 年</p>
+                <h3>木造雲中供養菩薩像・北2號</h3>
+                <p class="credit">木雕，原有彩繪｜京都平等院</p>
+              </div>
+            </article>
           </div>
-          <div class="turn"><a href="#muromachi">室町・戰國 ↓</a></div>
+          <div class="turn"><a href="#muromachi">鐮倉/室町時代 ↓</a></div>
         </section>
 
-        <section id="muromachi" data-era="muromachi" class="period">
-          <h2>室町・戰國</h2>
+        <section id="muromachi" data-era="muromachi" class="period featured">
+          <h2>鐮倉/室町時代<span class="badge">重點時代</span></h2>
           <div class="period-intro"><!-- 時代簡介 --></div>
           <div class="collection">
-            <article>
+            <article class="primary">
               <div class="art">
                 <a href="images/heike.jpg" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，平家琵琶正面，琴身呈梨形"><img src="images/heike.jpg" width="697" height="1272" alt="平家琵琶正面，琴身呈梨形"></a>
               </div>
               <div class="label">
                 <p class="era">實物年代｜江戶後期，約 1835 年</p>
-                <h3>平家琵琶</h3>
-                <p class="credit">美國大都會藝術博物館</p>
+                <h3><span class="piece-tag">主展品</span>平家琵琶</h3>
+                <p class="credit">木材、皮革｜美國大都會藝術博物館</p>
               </div>
             </article>
             <article>
@@ -101,11 +126,11 @@
               </div>
             </article>
           </div>
-          <div class="turn"><a href="#edo">江戶時代 ↓</a></div>
+          <div class="turn"><a href="#edo">戰國至近代 ↓</a></div>
         </section>
 
         <section id="edo" data-era="edo" class="period">
-          <h2>江戶時代</h2>
+          <h2>戰國至近代</h2>
           <div class="period-intro"><!-- 時代簡介 --></div>
           <div class="collection">
             <article>
@@ -127,7 +152,6 @@
                 <p class="era">1800 年</p>
                 <h3>薩摩琵琶</h3>
                 <p class="credit">美國大都會藝術博物館</p>
-                <a class="related" href="images/fuzoku.png" target="_blank" rel="noopener">相關圖版｜明治《風俗畫報》第 6 號（1889 年，國立劇場藏） ↗</a>
               </div>
             </article>
           </div>

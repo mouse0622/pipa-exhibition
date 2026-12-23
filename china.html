@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101020">
 <title>中國展區｜知音難尋｜東北亞琵琶歷史線上展覽</title>
-<link rel="stylesheet" href="style.css?v=listen">
-  <script defer src="timeline.js"></script>
+<link rel="stylesheet" href="style.css?v=focus">
+  <script defer src="timeline.js?v=focus"></script>
   <script defer src="photos.js?v=music"></script>
-  <script defer src="music.js?v=listen"></script>
+  <script defer src="music.js?v=focus"></script>
 </head>
 <body>
 <div class="screen" id="top">
@@ -28,16 +28,21 @@
       <div class="side-rail">
         <nav class="timeline" aria-label="中國展區歷史時間軸">
           <a href="#top">簡介</a>
-          <a href="#tang">唐代</a>
+          <a href="#tang" class="highlight" title="重點時代">唐代</a>
           <a href="#song">南宋</a>
           <a href="#yuan">元代</a>
-          <a href="#ming">明代</a>
+          <a href="#ming" class="highlight" title="重點時代">明代</a>
         </nav>
         <div class="soundtrack" role="group" aria-label="中國展區背景音樂">
           <audio id="music" src="sichun.m4a" preload="metadata" loop></audio>
           <button type="button" id="play-music" aria-label="播放《思春》">
             <span class="music-icon" aria-hidden="true"></span>《思春》
           </button>
+          <div class="seek">
+            <span class="elapsed">0:00</span>
+            <input id="position" type="range" min="0" max="0" step="1" value="0" disabled aria-label="音樂播放進度">
+            <span class="duration">–:––</span>
+          </div>
           <div class="volume">
             <label for="music-level">音量</label>
             <input id="music-level" type="range" min="0" max="100" value="30">
@@ -59,10 +64,21 @@
 
           <div class="turn"><a href="#tang">唐代 ↓</a></div>
         </section>
-        <section id="tang" data-era="tang" class="period">
-          <h2>唐代</h2>
+        <section id="tang" data-era="tang" class="period featured">
+          <h2>唐代<span class="badge">重點時代</span></h2>
           <div class="period-intro"><!-- 時代簡介 --></div>
           <div class="collection">
+            <article class="primary">
+              <div class="art">
+                <a data-view="正面" href="images/gogen-front.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，正面｜五弦琵琶與駱駝紋飾"><img src="images/gogen-front.png" width="463" height="1079" alt="正面｜五弦琵琶與駱駝紋飾"></a>
+                <a data-view="背面" href="images/gogen-back.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，背面｜紫檀琴身上的螺鈿花紋"><img src="images/gogen-back.png" width="481" height="1105" alt="背面｜紫檀琴身上的螺鈿花紋"></a>
+              </div>
+              <div class="label">
+                <p class="era">八世紀｜直項五弦</p>
+                <h3><span class="piece-tag">主展品</span>螺鈿紫檀五弦琵琶</h3>
+                <p class="credit">紫檀、螺鈿｜日本宮內廳正倉院</p>
+              </div>
+            </article>
             <article>
               <div class="art">
                 <a href="images/musician.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，跪坐的彩繪女俑將琵琶橫抱在胸前"><img src="images/musician.png" width="1487" height="1263" alt="跪坐的彩繪女俑將琵琶橫抱在胸前"></a>
@@ -105,10 +121,21 @@
           <div class="turn"><a href="#ming">明代 ↓</a></div>
         </section>
 
-        <section id="ming" data-era="ming" class="period">
-          <h2>明代</h2>
+        <section id="ming" data-era="ming" class="period featured">
+          <h2>明代<span class="badge">重點時代</span></h2>
           <div class="period-intro"><!-- 時代簡介 --></div>
           <div class="collection">
+            <article class="primary" id="ivory">
+              <div class="art">
+                <a data-view="正面" href="images/front.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，正面｜窄長的木質面板與琴品"><img src="images/front.png" width="439" height="700" alt="正面｜窄長的木質面板與琴品"></a>
+                <a data-view="背面" href="images/back.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，背面｜六角象牙飾片拼成的紋樣"><img src="images/back.png" width="522" height="702" alt="背面｜六角象牙飾片拼成的紋樣"></a>
+              </div>
+              <div class="label">
+                <p class="era">四相十品</p>
+                <h3><span class="piece-tag">主展品</span>蝙蝠首牙雕琵琶</h3>
+                <p class="credit">美國大都會藝術博物館</p>
+              </div>
+            </article>
             <article>
               <div class="art">
                 <a href="images/tang-yin.jpg" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，唐寅筆下樹石環繞的庭院，秦弱蘭為陶穀彈奏琵琶"><img src="images/tang-yin.jpg" width="500" height="796" alt="唐寅筆下樹石環繞的庭院，秦弱蘭為陶穀彈奏琵琶"></a>
@@ -117,17 +144,6 @@
                 <p class="era">唐寅</p>
                 <h3>陶穀贈詞圖軸</h3>
                 <p class="credit">國立故宮博物院</p>
-              </div>
-            </article>
-            <article id="ivory">
-              <div class="art">
-                <a data-view="正面" href="images/front.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，正面｜窄長的木質面板與琴品"><img src="images/front.png" width="439" height="700" alt="正面｜窄長的木質面板與琴品"></a>
-                <a data-view="背面" href="images/back.png" target="_blank" rel="noopener" aria-label="開新分頁查看原圖，背面｜六角象牙飾片拼成的紋樣"><img src="images/back.png" width="522" height="702" alt="背面｜六角象牙飾片拼成的紋樣"></a>
-              </div>
-              <div class="label">
-                <p class="era">四相十品</p>
-                <h3>蝙蝠首牙雕琵琶</h3>
-                <p class="credit">美國大都會藝術博物館</p>
               </div>
             </article>
           </div>
