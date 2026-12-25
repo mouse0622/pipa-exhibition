@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="artwork.css?v=descriptions">
   <script defer src="timeline.js?v=focus"></script>
   <script defer src="photos.js?v=viewer"></script>
-  <script defer src="music.js?v=opening-seek"></script>
+  <script defer src="music.js?v=periods"></script>
 </head>
 <body>
 <div class="screen" id="top">
@@ -35,9 +35,9 @@
           <a href="#ming" class="highlight" title="重點時代">明代</a>
         </nav>
         <div class="soundtrack" role="group" aria-label="中國展區背景音樂">
-          <audio id="music" src="sichun.m4a" preload="metadata" loop></audio>
-          <button type="button" id="play-music" aria-label="播放《思春》">
-            <span class="music-icon" aria-hidden="true"></span>《思春》
+          <button type="button" id="play-music" aria-controls="music-tang">
+            <span class="music-icon" aria-hidden="true"></span>
+            <span class="track-name" aria-live="polite">唐代《水鼓子》</span>
           </button>
           <div class="seek">
             <span class="elapsed">0:00</span>
@@ -58,17 +58,6 @@
             <span class="english" lang="en">Prologue</span>
             <h2>中國琵琶發展簡介</h2>
             <p class="prose">琵琶自西域經絲綢之路傳入中國後，逐漸融入中國的音樂與文化生活。唐代頻繁的對外交流，促成琵琶藝術發展的第一個高峰，從宮廷宴樂到民間娛樂，皆可見其身影。宋元時期，琵琶與詩詞、戲曲的聯繫日益緊密。明代以來，隨著商品經濟的發展與民間娛樂的繁盛，琵琶的形制與演奏方式逐漸定型，也成為富商士紳展現生活品味，以及文人與歌妓交流才情、寄託情感的媒介。</p>
-            <div class="opening-player">
-              <button type="button" class="listen" aria-controls="music">
-                <span class="music-icon" aria-hidden="true"></span>
-                <span>來聽一下中國的琵琶音樂吧!</span>
-              </button>
-              <div class="seek">
-                <span class="elapsed">0:00</span>
-                <input type="range" min="0" max="0" step="1" value="0" disabled aria-label="開場音樂播放進度" aria-controls="music">
-                <span class="duration">–:––</span>
-              </div>
-            </div>
           </div>
 
           <div class="turn"><a href="#tang">唐代 ↓</a></div>
@@ -78,6 +67,18 @@
           <div class="period-intro">
             <strong>外來音樂文化的傳入與融合</strong>
             <p>唐代對外文化交流頻繁，西域、中亞及印度的音樂文化逐漸融入中國，促成琵琶在藝術形式、社會功能與文化意涵上的多元發展。</p>
+            <div class="opening-player">
+              <audio id="music-tang" data-title="唐代《水鼓子》" src="shuiguzi.mp3" preload="metadata" loop></audio>
+              <button type="button" class="listen" aria-controls="music-tang">
+                <span class="music-icon" aria-hidden="true"></span>
+                <span>來聽一下唐代的琵琶音樂吧!</span>
+              </button>
+              <div class="seek">
+                <span class="elapsed">0:00</span>
+                <input type="range" min="0" max="0" step="1" value="0" disabled aria-label="唐代音樂播放進度" aria-controls="music-tang">
+                <span class="duration">–:––</span>
+              </div>
+            </div>
           </div>
           <div class="collection">
             <article class="primary">
@@ -152,6 +153,18 @@
           <div class="period-intro">
             <strong>商品經濟的發展與文人生活</strong>
             <p>明中葉以來商品經濟發達、民間娛樂與藝術繁盛，不僅琵琶的形制與演奏方式走向定型，琵琶作為民間妓樂，也成為文人風雅生活的一部分。</p>
+            <div class="opening-player">
+              <audio id="music-ming" data-title="明代《思春》" src="sichun.m4a" preload="metadata" loop></audio>
+              <button type="button" class="listen" aria-controls="music-ming">
+                <span class="music-icon" aria-hidden="true"></span>
+                <span>來聽一下明代的琵琶音樂吧!</span>
+              </button>
+              <div class="seek">
+                <span class="elapsed">0:00</span>
+                <input type="range" min="0" max="0" step="1" value="0" disabled aria-label="明代音樂播放進度" aria-controls="music-ming">
+                <span class="duration">–:––</span>
+              </div>
+            </div>
           </div>
           <div class="collection">
             <article class="primary" id="ivory">
